@@ -1,0 +1,8 @@
+{
+  "name": "fuse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/puzzle.test.mjs"
+  }
+}

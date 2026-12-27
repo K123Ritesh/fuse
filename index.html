@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fuse: a daily number puzzle that ends in fireworks</title>
+<meta name="description" content="Fuse six numbers with + − × ÷ to hit the target. Three rounds a day, a firework for every hit. On New Year's Day, make 2027. No app, no sign-up.">
+<meta name="theme-color" content="#1B1446">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://k123ritesh.github.io/fuse/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fuse">
+<meta property="og:title" content="Fuse: can you make 2027?">
+<meta property="og:description" content="A daily number puzzle that ends in fireworks. No app, no sign-up.">
+<meta property="og:url" content="https://k123ritesh.github.io/fuse/">
+<meta property="og:image" content="https://k123ritesh.github.io/fuse/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fuse: the number 2027 above six number tiles, with fireworks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fuse: can you make 2027?">
+<meta name="twitter:description" content="A daily number puzzle that ends in fireworks. No app, no sign-up.">
+<meta name="twitter:image" content="https://k123ritesh.github.io/fuse/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-round="sparkler">
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+<div class="app">
+  <header class="bar">
+    <h1 class="brand">Fuse</h1>
+    <span id="puzzle-no" class="puzzle-no"></span>
+    <span id="countdown" class="countdown" hidden></span>
+  </header>
+  <ol id="rounds" class="rounds" aria-label="Today's rounds"></ol>
+  <p id="finale-hint" class="finale-hint" hidden></p>
+
+  <main id="play" class="play">
+    <p id="round-name" class="round-name"></p>
+    <p class="target-line"><span class="visually-hidden">Target: </span><span id="target" class="target"></span></p>
+    <div id="howto" class="howto" hidden>
+      <p>Pick a number, then + − × or ÷, then another number. The two fuse into one. Hit the target to light the firework.</p>
+      <button id="howto-ok" class="text-button" type="button">Got it</button>
+    </div>
+    <div id="tiles" class="tiles" role="group" aria-label="Numbers"></div>
+    <div id="ops" class="ops" role="group" aria-label="Operations"></div>
+    <p id="log" class="log" aria-live="polite"></p>
+    <div id="controls" class="controls">
+      <button id="undo" class="text-button" type="button">Undo</button>
+      <button id="restart" class="text-button" type="button">Start over</button>
+      <button id="reveal" class="text-button" type="button">Show a way</button>
+    </div>
+    <div id="round-done" class="round-done" hidden>
+      <p id="round-msg" class="round-msg"></p>
+      <ol id="solution" class="solution"></ol>
+      <button id="next" class="primary" type="button"></button>
+    </div>
+  </main>
+
+  <section id="summary" class="summary" aria-labelledby="summary-title" hidden>
+    <h2 id="summary-title" class="summary-title"></h2>
+    <ol id="summary-rows" class="summary-rows"></ol>
+    <p id="streak" class="streak"></p>
+    <div class="share">
+      <button id="share" class="primary" type="button">Share result</button>
+      <div class="share-links">
+        <a id="share-wa" class="text-button" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <a id="share-x" class="text-button" target="_blank" rel="noopener">Post on X</a>
+      </div>
+    </div>
+    <p id="next-puzzle" class="next-puzzle"></p>
+  </section>
+
+  <footer class="foot">A new puzzle every midnight, the same for everyone. <a href="https://github.com/K123Ritesh/fuse">Source</a></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
